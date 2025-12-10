@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://aframe.io/releases/1.4.2/aframe.min.js"></script>
+    <title>Customizing the Sky and Virtual Environment in A-Frame</title>
+</head>
+<body>
+    <a-scene>
+        <!-- Asset Management System -->
+        <a-assets>
+            <img id="floor" src="assets/concrete_floor_damaged_01_4k.blend/textures/concrete_floor_damaged_01_diff_4k.jpg">
+            <img id="floor-NRM" src="assets/concrete_floor_damaged_01_4k.blend/textures/concrete_floor_damaged_01_nor_gl_4k.jpg" alt="">
+            <img id="floor-roughness" src="assets/concrete_floor_damaged_01_4k.blend/textures/concrete_floor_damaged_01_rough_4k.jpg" alt="">
+            <img id="floor-ao" src="assets/concrete_floor_damaged_01_4k.blend/textures/concrete_floor_damaged_01_ao_4k.jpg"></img>
+            <img id="clear-sunny-sky" src="assets/clear-sunny-sky.jpg">
+            <img id="360-panorama" src="assets/360-image.jpg">
+        </a-assets>
+
+        <!-- Ground -->
+        <!-- <a-plane material="
+            src: #floor;
+            color: #FFFFFF;
+            repeat: 5 5;
+
+            normalMap: #floor-NRM;
+            roughnessMap: #floor-roughness;
+            aoMap: #floor-ao;
+
+            roughness: 0.9;
+            aoMapIntensity: 0.5;"
+        position="0 0 0"
+        rotation="-90 0 0"
+        scale="10000 10000 1">
+        </a-plane> -->
+
+        <!-- <a-plane material="color: #00aa00; shader: flat"
+                 rotation="-90 0 0"
+                 scale="10000 10000 1">
+        </a-plane> -->
+
+
+        <a-sky src="#360-panorama"></a-sky>
+    </a-scene>
+</body>
+</html>
