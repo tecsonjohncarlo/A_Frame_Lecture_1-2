@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://aframe.io/releases/1.4.2/aframe.min.js"></script>
+    <title>Adding Lights and Shadows in A-Frame</title>
+</head>
+
+<body>
+    <a-scene>
+        <!-- Asset Management System -->
+        <!-- Download and move your 3D models to the ASSETs folder -->
+        <a-assets>
+            <img id="floor" src="assets/floor-1024.jpg">
+			<!-- https://sketchfab.com/models/e512a5adb1904a71a1bd53c4a21b48d4 -->
+            <a-asset-item id="tl" src="assets/traffic-light/traffic-light.gltf"></a-asset-item>
+			<!-- https://sketchfab.com/models/fdc8b5ba548243448f9b918ea7892786 -->
+            <a-asset-item id="ssl" src="assets/suburban-street-lamp/suburban-street-lamp.gltf"></a-asset-item>
+            <!-- To troubleshoot issues related to renaming 3D objects check Lecture 14 -->
+        </a-assets>
+
+        <!-- Custom Light | Ambient -->
+        <a-entity light="type: ambient; intensity: 0.2">
+        </a-entity>
+
+        <!-- Custom Light | Directional -->
+        <a-entity light="type: directional; intensity: 0.2" position="-0.5 1 1">
+        </a-entity>
+
+        <!-- Sky -->
+        <a-sky color="#212121" material="color: #0b131e" geometry="" id="Sky"></a-sky>
+
+        <!-- Ground -->
+        <a-plane src="#floor" rotation="-90 0 0" scale="5 5 1" repeat="2 2">
+        </a-plane>
+
+        <!-- Camera -->
+        <a-entity position="0 0 3">
+            <a-camera></a-camera>
+        </a-entity>
+
+        <!-- Your 3D Model 01 | Traffic Light -->
+        <a-entity gltf-model="#tl" position="-1 0.1 0" scale="0.7 0.7 0.7">
+        </a-entity>
+        <a-entity id="Red-Light" light="color: #cc0000; distance: 0.15; intensity: 4; type: point"></a-entity>
+
+        <!-- Traffic Light red Light -->
+        <a-entity id="Red-Light" position="-0.639 1.712 0.137" light="color: #cc0000; distance: 0.15; intensity: 4; type: point"></a-entity>
+
+        <a-entity id="Yellow-Light" position="-0.639 1.543 0.081" light="color: #e5f410; distance: 0.1; intensity: 4; type: point"></a-entity>
+
+        <a-entity id="Green-Light" position="-0.639 1.3811 0.08324" light="color: #25f609; distance: 0.1; intensity: 4; type: point; decay: 0.8"></a-entity>
+
+        <a-entity id="Light-Bulb" position="0.976 2.156 0" light="color: #ffcc00; distance: 4; intensity: 4; type: point; decay: 2"></a-entity>
+
+        <a-entity id="Light-Cone" position="0.976 1.11242 0" light="color: #ffcc00; intensity: 4; type: spot; decay: 2; angle: 45; penumbra: 1" rotation="-90 0 0"></a-entity>
+
+        <!-- Your 3D Model 02 | Suburban Street Lamp -->
+        <a-entity gltf-model="#ssl" position="2 1.2 0" rotation="0 180 0">
+    </a-scene>
+</body>
+</html>
