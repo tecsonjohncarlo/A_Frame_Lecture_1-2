@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Creating 3D Objects with A-Frame Primitives</title>
+  <script src="https://aframe.io/releases/1.4.2/aframe.min.js"></script>
+</head>
+<body>
+    <a-scene>
+      <a-assets>
+        <img id="metal" src="../06-IMGs/rusty_metal_grid_diff_4k.jpg">
+        <img id="metal-NRM" src="../06-IMGs/rusty_metal_grid_disp_4k.png">
+        <img id="brick" src="../06-IMGs/broken_brick_wall_diff_4k.jpg">
+        <img id="brick-NRM" src="../06-IMGs/broken_brick_wall_disp_4k.png">
+
+        
+        <img id="L09-img-01" src="../07/assets/L09-img-1024x768-flat.jpg">
+        <img id="L09-img-02" src="../07/assets/L09-img-1024x768-curved.jpg">
+        <img id="L09-img-03" src="../07/assets/L09-img-1024x768-curved-layout-R.jpg">
+        <img id="L09-img-04" src="../07/assets/L09-img-1024x768-curved-layout-C.jpg">
+        <img id="L09-img-05" src="../07/assets/L09-img-1024x768-curved-layout-L.jpg">
+        
+        <img id="L10-img-BG" src="../08/assets/L10-img-background.jpg">
+      </a-assets>
+
+<!--s
+      <a-box color="#FFFFFF"
+        src="#metal"
+        normal-map="#metal-NRM"
+        normal-scale="1 -1"
+        roughness="0.5"
+        width="4" height="4" depth="4"
+        position="-2 1.5 -9"
+        scale="-1 1 1"
+        side="double">
+      </a-box>
+
+      <a-box material="color:#795548;
+                       src: #brick;
+                       repeat: 2 2;
+                       normal-map: #brick-NRM;
+                       normal-texture-repeat: 2 2;
+                       normal-scale: 1 -1;
+                       roughness: 0.9"
+       width="4" height="4" depth="4" position="2 1.5 -9" scale="-1 1 1" side="double"></a-box>
+
+      <a-sphere material="color: #0000aa; roughness: 0.2; shader: standard" radius="0.2" position="-2 1.5 -8"></a-sphere>
+
+      <a-sphere material="color: #aa0000; roughness: 0.2; shader: flat; opacity: 0.5" radius="0.2" position="2 1.5 -8"></a-sphere>
+
+      <a-image src="#L09-img-01" position="0 1.5 -3" width="1" height="0.75" scale="3 3 1"></a-image>
+
+    RIGHT
+      <a-curvedimage src="#L09-img-03"
+        theta-length="50"
+        theta-start="90"
+        radius="0.5"
+        height="0.327"
+        position="0 1.5 0"
+        scale="3 3 3">
+      </a-curvedimage>
+    
+    CENTER
+      <a-curvedimage src="#L09-img-04"
+        theta-length="50"
+        theta-start="155"
+        radius="0.5"
+        height="0.327"
+        position="0 1.5 0"
+        scale="3 3 3">
+      </a-curvedimage>
+    LEFT
+      <a-curvedimage src="#L09-img-05"
+        theta-length="50"
+        theta-start="220"
+        radius="0.5"
+        height="0.327"
+        position="0 1.5 0"
+        scale="3 3 3">
+      </a-curvedimage>
+
+      <a-box color="#AA0000"
+        opacity="0.5"
+        width="3"
+        height="0.1"
+        depth="3"
+        position="0 1.5 -1.5">
+      </a-box>
+-->
+    <!--Primitive-->
+      <a-box color="#aa0000"
+        width="1" height="1.5" depth="1"
+        position="-1 0.5 -4"
+        side="double">
+      </a-box>
+    <!--ENTITY-->
+    <a-entity geometry="primitive: box; height: 1.5" material="shader: standard; color: #aa0000" position="1 0.5 -4"></a-entity>
+    
+    <a-entity geometry="primitive: cylinder;
+                    theta-length: 90;
+                    theta-start: 135;
+                    radius: 0.707;
+                    height: 0.833;
+                    open-ended: true"
+          material="shader: flat;
+                    color: #FFFFFF;
+                    side: double;
+                    src: #L10-img-BG"
+          position="0 1.5 0"
+          scale="-10 10 10">
+      </a-entity>
+
+    
+    <a-image src="#L10-img-BG" position="0 1.6 -11" scale="12 9 1"></a-image>
+    </a-scene>
+
+
+  
+</body>
+</html>
